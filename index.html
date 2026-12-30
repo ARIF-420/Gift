@@ -7,7 +7,7 @@
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBEAF0;color:#4B1528;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box}
 .card{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:340px;line-height:1.8}
-button,.send{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:12px;border:0;border-radius:30px;background:#D4537E;color:#fff;font-size:16px;text-decoration:none;cursor:pointer}
+button{display:block;width:100%;margin:10px 0;padding:12px;border:0;border-radius:30px;background:#D4537E;color:#fff;font-size:16px;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ED93B1;border-radius:12px;padding:10px;font-size:16px}
 .gift{font-size:110px;background:none;animation:b 1s infinite}
 @keyframes b{50%{transform:scale(1.1)}}
@@ -18,9 +18,22 @@ textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ED93B1;b
 <script>
 const c=document.getElementById('c');
 const qs=[
- ['আমাকে কি একটু একটু মিস করো?',['হ্যাঁ, অনেক','একটু একটু','সবসময়']],
+ ['আমাকে কি মিস করো?',['হ্যাঁ, অনেক','একটু একটু','সবসময়']],
+ ['দিনের কোন সময় আমাকে সবচেয়ে বেশি মনে পড়ে?',['সকালে','বিকালে','রাতে','সারাদিন']],
+ ['আমাকে মিস করলে তুমি কী করো?'],
+ ['আমার কথা ভেবে কখনো একা একা হেসেছো?',['হ্যাঁ, অনেকবার','মাঝে মাঝে']],
+ ['আমার মেসেজ দেখলে কেমন লাগে?'],
+ ['আমাদের প্রথম কথা বলার দিনটা মনে আছে? কেমন ছিল?'],
+ ['প্রথম দেখায় বা প্রথম কথায় আমাকে কেমন মনে হয়েছিল?'],
+ ['কবে বুঝলে যে আমাকে ভালোবাসো?'],
  ['আমার কোন জিনিসটা তোমার সবচেয়ে ভালো লাগে?'],
+ ['আমার কোন অভ্যাসটা তোমাকে রাগায়?'],
  ['আমাদের সবচেয়ে সুন্দর স্মৃতি কোনটা?'],
+ ['আমাকে আদর করে কী নামে ডাকতে ভালো লাগে?'],
+ ['কোন গানটা শুনলে আমার কথা মনে পড়ে?'],
+ ['আমার সাথে কোথায় ঘুরতে যেতে চাও?'],
+ ['রাগ করলে আমি কী করলে তোমার রাগ ভাঙবে?'],
+ ['এমন কোনো কথা আছে যা এখনো বলোনি?'],
  ['নতুন বছরে আমার কাছে কী চাও?'],
  ['সামনের দিনগুলোতেও আমার পাশে থাকবে?',['হ্যাঁ, থাকবো','অবশ্যই থাকবো']]
 ];
@@ -43,6 +56,7 @@ function start(){
 
 function ask(){
   c.textContent='';
+  window.scrollTo(0,0);
   if(i==qs.length)return letter();
   const [q,opts]=qs[i];
   add('p','প্রশ্ন '+(i+1)+' / '+qs.length);
@@ -52,8 +66,7 @@ function ask(){
   }else{
     const t=add('textarea','');
     t.placeholder='এখানে লেখো...';
-    const b=add('button','পরের প্রশ্ন');
-    b.onclick=()=>{
+    add('button','পরের প্রশ্ন').onclick=()=>{
       if(t.value.trim())next(t.value.trim());
       else t.placeholder='আগে কিছু একটা লেখো ❤';
     };
@@ -64,15 +77,27 @@ function next(a){ans.push(a);i++;ask();}
 
 function letter(){
   add('h2','শুভ নববর্ষ ২০২৭ ❤');
-  add('p','প্রিয় লিমা,');
-  add('p','আরেকটা বছর শেষ হয়ে যাচ্ছে। পেছনে তাকালে সবচেয়ে আগে তোমার কথাই মনে পড়ে।');
-  add('p','তোমার হাসি আমার খারাপ দিনও ভালো করে দেয়। তোমার সাথে কথা বললে মনে হয় সব ঠিক হয়ে যাবে।');
-  add('p','যদি কখনো না বুঝে তোমাকে কষ্ট দিয়ে থাকি, মাফ করে দিও। নতুন বছরে আমি আরো ভালোভাবে তোমার খেয়াল রাখতে চাই।');
-  add('p','তোমার সব স্বপ্ন পূরণ হোক, তুমি সুস্থ থাকো, খুশি থাকো। আর সেই খুশির ভেতরে আমার জন্য একটু জায়গা রেখো।');
-  add('p','অনেক অনেক ভালোবাসি তোমায়।');
+  [
+  'প্রিয় লিমা,',
+  'আরেকটা বছর শেষ হয়ে যাচ্ছে। পেছনে তাকালে সবচেয়ে আগে তোমার কথাই মনে পড়ে।',
+  'তোমার হাসি আমার খারাপ দিনও ভালো করে দেয়। তোমার সাথে কথা বললে মনে হয় সব ঠিক হয়ে যাবে।',
+  'যখন তুমি কাছে থাকো না, তখন ছোট ছোট জিনিসেও তোমাকে খুঁজি। ফোনটা বাজলে মনে হয়, এই বুঝি তুমি।',
+  'তোমার রাগ, তোমার অভিমান, তোমার বকবক, সবকিছুই আমার ভালো লাগে।',
+  'যদি কখনো না বুঝে তোমাকে কষ্ট দিয়ে থাকি, মাফ করে দিও। নতুন বছরে আমি আরো ভালোভাবে তোমার খেয়াল রাখতে চাই।',
+  'তোমার সব স্বপ্ন পূরণ হোক, তুমি সুস্থ থাকো, খুশি থাকো। আর সেই খুশির ভেতরে আমার জন্য একটু জায়গা রেখো।',
+  'বছর বদলাবে, ক্যালেন্ডার বদলাবে, কিন্তু তোমার জন্য আমার ভালোবাসা একই থাকবে।',
+  'অনেক অনেক ভালোবাসি তোমায়।'
+  ].forEach(p=>add('p',p));
   let m='আমার উত্তর ❤\n';
-  qs.forEach((q,n)=>m+='\n'+q[0]+'\n- '+ans[n]+'\n');
-  add('a','উত্তরগুলো আমাকে পাঠাও 💌','send').href='https://wa.me/?text='+encodeURIComponent(m);
+  qs.forEach((q,n)=>m+='\n'+(n+1)+'. '+q[0]+'\n- '+ans[n]+'\n');
+  const b=add('button','উত্তরগুলো আমাকে পাঠাও 💌');
+  b.onclick=()=>{
+    if(navigator.share){
+      navigator.share({text:m}).catch(()=>{});
+    }else{
+      navigator.clipboard.writeText(m).then(()=>b.textContent='কপি হয়েছে, এবার আমাকে পেস্ট করে পাঠাও');
+    }
+  };
 }
 start();
 </script>
