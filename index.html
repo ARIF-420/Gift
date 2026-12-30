@@ -9,6 +9,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .card{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:340px;line-height:1.8}
 button{display:block;width:100%;margin:10px 0;padding:12px;border:0;border-radius:30px;background:#D4537E;color:#fff;font-size:16px;cursor:pointer}
 textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ED93B1;border-radius:12px;padding:10px;font-size:16px}
+img{width:100%;border-radius:14px}
 .gift{font-size:110px;background:none;animation:b 1s infinite}
 @keyframes b{50%{transform:scale(1.1)}}
 </style>
@@ -17,6 +18,11 @@ textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ED93B1;b
 <div class="card" id="c"></div>
 <script>
 const c=document.getElementById('c');
+const caps=[
+ 'তুমি পাশে থাকলে সাধারণ মুহূর্তও সুন্দর হয়ে যায় ❤',
+ 'এটা শুধু একটা ছবি না, আমার খুব প্রিয় একটা স্মৃতি 🌸',
+ 'এভাবেই সারাজীবন আমার পাশে থেকো 🤍'
+];
 const qs=[
  ['আমাকে কি মিস করো?',['হ্যাঁ, অনেক','একটু একটু','সবসময়']],
  ['দিনের কোন সময় আমাকে সবচেয়ে বেশি মনে পড়ে?',['সকালে','বিকালে','রাতে','সারাদিন']],
@@ -57,7 +63,7 @@ function start(){
 function ask(){
   c.textContent='';
   window.scrollTo(0,0);
-  if(i==qs.length)return letter();
+  if(i==qs.length)return love();
   const [q,opts]=qs[i];
   add('p','প্রশ্ন '+(i+1)+' / '+qs.length);
   add('h3',q);
@@ -75,6 +81,37 @@ function ask(){
 
 function next(a){ans.push(a);i++;ask();}
 
+function love(){
+  add('h2','শেষ প্রশ্ন ❤');
+  add('h3','তুমি কি আমাকে ভালোবাসো?');
+  const msg=add('p','');
+  let n=0;
+  const again=['উঁহু, মন থেকে বলো 🥺','আবার ভেবে দেখো তো 😒','সত্যি করে বলো না ❤'];
+  add('button','হ্যাঁ, মন থেকে ভালোবাসি ❤').onclick=photos;
+  add('button','একটু একটু').onclick=()=>msg.textContent=again[n++%3];
+  add('button','না').onclick=()=>msg.textContent=again[n++%3];
+}
+
+function photos(){
+  c.textContent='';
+  add('p','একটু অপেক্ষা করো...');
+  fetch('https://api.github.com/repos/ARIF-420/Gift/contents')
+  .then(r=>r.json())
+  .then(f=>show(f.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name)),0))
+  .catch(()=>{c.textContent='';letter();});
+}
+
+function show(p,n){
+  c.textContent='';
+  window.scrollTo(0,0);
+  if(n==p.length)return letter();
+  const im=add('img','');
+  im.src=encodeURIComponent(p[n].name);
+  im.alt='';
+  add('h3',caps[n%caps.length]);
+  add('button',n==p.length-1?'চিঠিটা পড়ো 💌':'পরের ছবি ❤').onclick=()=>show(p,n+1);
+}
+
 function letter(){
   add('h2','শুভ নববর্ষ ২০২৭ ❤');
   [
@@ -90,6 +127,7 @@ function letter(){
   ].forEach(p=>add('p',p));
   let m='আমার উত্তর ❤\n';
   qs.forEach((q,n)=>m+='\n'+(n+1)+'. '+q[0]+'\n- '+ans[n]+'\n');
+  m+='\nতোমাকে মন থেকে ভালোবাসি ❤';
   const b=add('button','উত্তরগুলো আমাকে পাঠাও 💌');
   b.onclick=()=>{
     if(navigator.share){
