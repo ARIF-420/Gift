@@ -5,48 +5,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lima-r jonno upohar</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBEAF0;color:#4B1528;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box;overflow-x:hidden}
-#box{position:relative;width:200px;height:190px;border:0;background:none;cursor:pointer;margin-top:40px}
-.base{position:absolute;left:20px;bottom:0;width:160px;height:120px;background:#D4537E;border-radius:6px}
-.lid{position:absolute;left:8px;top:40px;width:184px;height:38px;background:#993556;border-radius:6px;transition:.8s;z-index:2}
-.rib{position:absolute;left:50%;top:0;width:26px;height:100%;margin-left:-13px;background:#EF9F27}
-.bow{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:40px}
-.open .lid{transform:translateY(-90px) rotate(-25deg);opacity:0}
-#msg{display:none;background:#fff;border-radius:16px;padding:22px;max-width:320px;line-height:1.8;margin-top:20px;animation:up 1s}
-@keyframes up{from{opacity:0;transform:translateY(40px)}}
-.h{position:fixed;bottom:-30px;font-size:24px;color:#D4537E;animation:fly 4s linear forwards}
-@keyframes fly{to{transform:translateY(-110vh)}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBEAF0;color:#4B1528;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+.card{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:340px;line-height:1.8}
+button,.send{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:12px;border:0;border-radius:30px;background:#D4537E;color:#fff;font-size:16px;text-decoration:none;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:90px;border:2px solid #ED93B1;border-radius:12px;padding:10px;font-size:16px}
+.gift{font-size:110px;background:none;animation:b 1s infinite}
+@keyframes b{50%{transform:scale(1.1)}}
 </style>
 </head>
 <body>
-<h2>Naima Akter Lima</h2>
-<p id="tip">তোমার জন্য একটা উপহার। বাক্সে চাপ দাও</p>
-<button id="box" aria-label="উপহার খোলো">
-  <div class="lid"><div class="rib"></div><div class="bow">🎀</div></div>
-  <div class="base"><div class="rib"></div></div>
-</button>
-<div id="msg">
-  <h3>শুভ নববর্ষ ২০২৭ ❤</h3>
-  <p>প্রিয় লিমা,<br>আমার এই বছরের সেরা উপহার তুমি। নতুন বছরেও তোমার হাসিটা এমনই থাকুক, আর আমি যেন সবসময় তোমার পাশে থাকতে পারি।<br>অনেক ভালোবাসি তোমায়।</p>
-</div>
+<div class="card" id="c"></div>
 <script>
-const box=document.getElementById('box');
-box.onclick=()=>{
-  box.onclick=null;
-  box.classList.add('open');
-  setTimeout(()=>{
-    box.style.display='none';
-    document.getElementById('tip').style.display='none';
-    document.getElementById('msg').style.display='block';
-    for(let i=0;i<30;i++){
-      const h=document.createElement('div');
-      h.className='h';h.textContent='♥';
-      h.style.left=Math.random()*95+'vw';
-      h.style.animationDelay=Math.random()*3+'s';
-      document.body.appendChild(h);
-    }
-  },900);
-};
+const c=document.getElementById('c');
+const qs=[
+ ['আমাকে কি একটু একটু মিস করো?',['হ্যাঁ, অনেক','একটু একটু','সবসময়']],
+ ['আমার কোন জিনিসটা তোমার সবচেয়ে ভালো লাগে?'],
+ ['আমাদের সবচেয়ে সুন্দর স্মৃতি কোনটা?'],
+ ['নতুন বছরে আমার কাছে কী চাও?'],
+ ['সামনের দিনগুলোতেও আমার পাশে থাকবে?',['হ্যাঁ, থাকবো','অবশ্যই থাকবো']]
+];
+const ans=[];
+let i=0;
+
+function add(tag,text,cls){
+  const e=document.createElement(tag);
+  e.textContent=text;
+  if(cls)e.className=cls;
+  c.appendChild(e);
+  return e;
+}
+
+function start(){
+  add('h2','Naima Akter Lima');
+  add('p','তোমার জন্য একটা উপহার আছে। বাক্সে চাপ দাও');
+  add('button','🎁','gift').onclick=ask;
+}
+
+function ask(){
+  c.textContent='';
+  if(i==qs.length)return letter();
+  const [q,opts]=qs[i];
+  add('p','প্রশ্ন '+(i+1)+' / '+qs.length);
+  add('h3',q);
+  if(opts){
+    opts.forEach(o=>add('button',o).onclick=()=>next(o));
+  }else{
+    const t=add('textarea','');
+    t.placeholder='এখানে লেখো...';
+    const b=add('button','পরের প্রশ্ন');
+    b.onclick=()=>{
+      if(t.value.trim())next(t.value.trim());
+      else t.placeholder='আগে কিছু একটা লেখো ❤';
+    };
+  }
+}
+
+function next(a){ans.push(a);i++;ask();}
+
+function letter(){
+  add('h2','শুভ নববর্ষ ২০২৭ ❤');
+  add('p','প্রিয় লিমা,');
+  add('p','আরেকটা বছর শেষ হয়ে যাচ্ছে। পেছনে তাকালে সবচেয়ে আগে তোমার কথাই মনে পড়ে।');
+  add('p','তোমার হাসি আমার খারাপ দিনও ভালো করে দেয়। তোমার সাথে কথা বললে মনে হয় সব ঠিক হয়ে যাবে।');
+  add('p','যদি কখনো না বুঝে তোমাকে কষ্ট দিয়ে থাকি, মাফ করে দিও। নতুন বছরে আমি আরো ভালোভাবে তোমার খেয়াল রাখতে চাই।');
+  add('p','তোমার সব স্বপ্ন পূরণ হোক, তুমি সুস্থ থাকো, খুশি থাকো। আর সেই খুশির ভেতরে আমার জন্য একটু জায়গা রেখো।');
+  add('p','অনেক অনেক ভালোবাসি তোমায়।');
+  let m='আমার উত্তর ❤\n';
+  qs.forEach((q,n)=>m+='\n'+q[0]+'\n- '+ans[n]+'\n');
+  add('a','উত্তরগুলো আমাকে পাঠাও 💌','send').href='https://wa.me/?text='+encodeURIComponent(m);
+}
+start();
 </script>
 </body>
 </html>
