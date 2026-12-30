@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lima-r jonno upohar</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBEAF0;color:#4B1528;font-family:sans-serif;text-align:center;padding:20px;box-sizing:border-box;overflow-x:hidden}
+#box{position:relative;width:200px;height:190px;border:0;background:none;cursor:pointer;margin-top:40px}
+.base{position:absolute;left:20px;bottom:0;width:160px;height:120px;background:#D4537E;border-radius:6px}
+.lid{position:absolute;left:8px;top:40px;width:184px;height:38px;background:#993556;border-radius:6px;transition:.8s;z-index:2}
+.rib{position:absolute;left:50%;top:0;width:26px;height:100%;margin-left:-13px;background:#EF9F27}
+.bow{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-size:40px}
+.open .lid{transform:translateY(-90px) rotate(-25deg);opacity:0}
+#msg{display:none;background:#fff;border-radius:16px;padding:22px;max-width:320px;line-height:1.8;margin-top:20px;animation:up 1s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.h{position:fixed;bottom:-30px;font-size:24px;color:#D4537E;animation:fly 4s linear forwards}
+@keyframes fly{to{transform:translateY(-110vh)}}
+</style>
+</head>
+<body>
+<h2>Naima Akter Lima</h2>
+<p id="tip">তোমার জন্য একটা উপহার। বাক্সে চাপ দাও</p>
+<button id="box" aria-label="উপহার খোলো">
+  <div class="lid"><div class="rib"></div><div class="bow">🎀</div></div>
+  <div class="base"><div class="rib"></div></div>
+</button>
+<div id="msg">
+  <h3>শুভ নববর্ষ ২০২৭ ❤</h3>
+  <p>প্রিয় লিমা,<br>আমার এই বছরের সেরা উপহার তুমি। নতুন বছরেও তোমার হাসিটা এমনই থাকুক, আর আমি যেন সবসময় তোমার পাশে থাকতে পারি।<br>অনেক ভালোবাসি তোমায়।</p>
+</div>
+<script>
+const box=document.getElementById('box');
+box.onclick=()=>{
+  box.onclick=null;
+  box.classList.add('open');
+  setTimeout(()=>{
+    box.style.display='none';
+    document.getElementById('tip').style.display='none';
+    document.getElementById('msg').style.display='block';
+    for(let i=0;i<30;i++){
+      const h=document.createElement('div');
+      h.className='h';h.textContent='♥';
+      h.style.left=Math.random()*95+'vw';
+      h.style.animationDelay=Math.random()*3+'s';
+      document.body.appendChild(h);
+    }
+  },900);
+};
+</script>
+</body>
+</html>
